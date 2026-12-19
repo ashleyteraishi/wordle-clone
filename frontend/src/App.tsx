@@ -1,5 +1,6 @@
+import "./App.css";
 import { useEffect, useState } from "react";
-import { type GameStatus, isWin, MAX_GUESSES, WORD_LENGTH } from "./game"
+import { type GameStatus, isWin, MAX_GUESSES, scoreGuess, WORD_LENGTH } from "./game"
 
 const ANSWER = "APPLE" // hard coded for now
 
@@ -37,12 +38,27 @@ function App() {
 
   return (
     <div>
-      <ul>
-        {guesses.map((guess, i) => <li key={i}>{guess}</li>)}
-      </ul>
-
-      <div>{currentGuess}</div>
       <div>{status}</div>
+      <div className="game-board-grid">
+        {Array.from({ length: MAX_GUESSES }).map((_, rowIndex) => {
+          const word = rowIndex === guesses.length ? currentGuess : guesses[rowIndex] ?? "";
+          const results = rowIndex < guesses.length ? scoreGuess(word, ANSWER) : [];
+          return ( 
+            <div key={rowIndex} className='game-board-row'>
+              {Array.from({ length : WORD_LENGTH }).map((__, colIndex) => {
+                const letter = word[colIndex] || '';
+
+                return (
+                  <div key={colIndex} className={`game-board-tile ${results[colIndex] ?? ""}`}>
+                    {letter}
+                  </div>
+                );
+              })}
+            </div>
+          );
+        })}
+      </div>
+      
     </div>
   );
 }
