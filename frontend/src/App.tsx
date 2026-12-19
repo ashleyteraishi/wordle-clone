@@ -1,5 +1,9 @@
 import { useEffect, useState } from "react";
 
+import { scoreGuess } from "./game";
+console.log(scoreGuess("PAPAL", "APPLE"));
+// expect: present, present, correct, absent, present
+
 function App() {
   const [message, setMessage] = useState<string>("loading...");
 
